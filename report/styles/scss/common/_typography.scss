@@ -1,0 +1,53 @@
+// report/styles/scss/common/_typography.scss
+
+@use "../shared" as *;
+
+// 本文途中の小見出しに適用
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @include send-next;
+  margin: 0;
+  line-height: 1.25;
+  font-weight: 700;
+  color: $color-text;
+}
+
+// 本文段落
+p {
+  margin: 0 2em 0.75em;
+  text-indent: 1em;
+  text-align: justify;
+  color: $color-text;
+  // ページに1行しか残らないことを許可する。
+  widows: $paragraph-widows;
+  orphans: $paragraph-orphans;
+}
+
+// 強調
+strong {
+  font-weight: 700;
+}
+
+em {
+  font-style: italic;
+}
+
+// 引用
+blockquote {
+  margin: 1em 0;
+  padding: .8em 1em;
+  & > p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// 水平線
+hr {
+  margin: 3rem 0;
+  border: 0;
+  border-top: 1px solid $color-border;
+}

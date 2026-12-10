@@ -1,0 +1,30 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+
+# Vivliostyle
+/.vivliostyle
+
+# generated PDF
+/report/output/*.pdf
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# MacOS
+.DS_Store
+
+# debug
+npm-debug.log*
+
+# image source files
+*.xcf
+*.psd
+*.ai
+
+# temporary folders
+# ルート以下全てのtmpディレクトリを無視
+tmp/
+# 念の為
+**/tmp/

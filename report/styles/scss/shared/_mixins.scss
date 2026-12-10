@@ -1,0 +1,36 @@
+// @/styles/shared/_mixins.scss
+
+@use "sass:list";
+@use "./variables" as *;
+
+// 改ページ制御
+// 要素の途中で改ページしない
+@mixin keep-together {
+  break-inside: avoid;
+}
+
+// 次の要素との間で改ページしない
+@mixin send-next {
+  break-after: avoid;
+  break-inside: avoide;
+}
+
+// 次のページから開始する
+@mixin new-page {
+  break-before: page;
+}
+
+// 文字組
+// プロポーショナルメトリクスによる文字詰め
+@mixin tume {
+  font-feature-settings: "palt" 1;
+}
+
+// テーブル設定 列幅指定
+@mixin table-widths($widths...) {
+  @for $i from 1 through list.length($widths) {
+    th:nth-child(#{$i}) {
+      width: list.nth($widths, $i);
+    }
+  }
+}

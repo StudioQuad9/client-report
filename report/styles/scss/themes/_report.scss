@@ -1,0 +1,171 @@
+// report/styles/scss/themes/_report.scss
+
+@use "../shared" as *;
+
+// /////////////////////////
+// ヘッダー
+.report-header {
+  @include keep-together;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  line-height: 1;
+  color: $color-white;
+  background-color: $color-main;
+  border-bottom: .5mm solid $color-accent;
+  &__label {
+    font-size: 11Q;
+    font-weight: 700;
+    color: rgba($color: $color-white, $alpha: .6);
+  }
+  &__title {
+    margin: 5mm 0;
+    font-size: 24Q;
+    font-weight: 700;
+    line-height: 1;
+    color: $color-white;
+  }
+  &__subtitle {
+    margin-bottom: 2mm;
+    font-size: 11Q;
+    font-weight: 300;
+  }
+  &__period {
+    @include tume;
+    font-size: 11Q;
+    font-weight: 300;
+    letter-spacing: .05em;
+  }
+}
+
+// /////////////////////////
+// 見出し
+h2 {
+  @include send-next;
+  margin-bottom: 1rem;
+  padding-bottom: .75rem;
+  font-size: 18Q;
+  font-weight: 700;
+  line-height: 1;
+  color: $color-main;
+  border-bottom: .5mm solid $color-main;
+  & > .prefix-num {
+    color: rgba($color: $color-main, $alpha: .8);
+    margin-right: .5em;
+  }
+}
+
+// /////////////////////////
+// 表組み
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 1rem 0 1.5rem;
+  border-bottom: .5mm solid $color-main;
+  font-size: 12Q;
+  line-height: 1.25;
+
+  // 表頭
+  thead {
+    display: table-header-group;
+    color: $color-white;
+    background-color: $color-main;
+    & > th {
+      font-weight: 700;
+    }
+  }
+
+  // セルの共通設定
+  th,
+  td {
+    @include tume;
+    padding: .5rem;
+    // letter-spacing: 0.05em;
+    vertical-align: middle;
+  }
+
+  // 表の本文
+  tbody {
+    & > tr {
+      border-bottom: .25mm solid $color-border;
+      break-inside: avoid;
+      &:nth-child(odd) {
+        background-color: $color-bg;
+      }
+    }
+    & > td:first-child {
+      font-weight: 700;
+    }
+  }
+}
+
+// 全体総括
+.table-summary {
+  @include table-widths(30%, 15%, 55%);
+}
+
+// キャンペーン別・月刊パフォーマンス
+.table-campaign {
+  @include table-widths(28%, 12%, 12%, 12%, 12%, 12%, 12%);
+}
+
+// 配信ネットワーク別
+.table-network {
+  @include table-widths(24%, 10%, 10%, 10%, 5%, 30%);
+}
+
+// ディバイス別実績
+.table-device {
+  @include table-widths(15%, 15%, 15%, 15%, 15%, 15%);
+}
+
+// ターゲット属性
+.table-target {
+  @include table-widths(10%, 25%, 25%, 7%, 33%);
+}
+
+// 視聴率維持率
+.table-retention {
+  @include table-widths(15%, 15%, 15%, 15%, 40%);
+}
+
+// 改善アクション
+.table-action {
+  @include table-widths(20%, 50%, 30%);
+}
+
+// /////////////////////////
+// 囲み記事
+.report-note {
+  @include keep-together;
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: $color-bg;
+  border-left: .75mm solid $color-accent;
+  & > h3 {
+    margin-bottom: .75rem;
+    font-size: 13q;
+    font-weight: 900;
+    line-height: 1;
+    color: $color-main;
+    &::before {
+      content: "■";
+      margin-left: 1em;
+      font-size: .75em;
+    }
+  }
+  & > ul {
+    padding-left: 1.25rem;
+    & > li {
+      margin-bottom: .5rem;
+      line-height: 1.5;
+      &:last-child {
+        margin-bottom: 0;
+      }
+      &:marker {
+        color: $color-main;
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+// report/styles/scss/shared/_variables.scss
+
+// 判型
+$page-width: 210mm;
+$page-height: 297mm;
+
+// 余白
+$page-margin-top: 20mm;
+$page-margin-bottom: 20mm;
+// 14Q, 45文字詰め, 幅は157.5mm, 両端26.25mmずつとなる
+$page-margin-left: calc(26.25mm - 7mm);
+$page-margin-right: calc(26.25mm - 7mm);
+
+// 版面
+$content-width: $page-width - $page-margin-left - $page-margin-right;
+$content-height: $page-height - $page-margin-top - $page-margin-bottom;
+
+// 書体
+// プロジェクト内に保存したGoogle Fontsを使用する
+$font-mincho: "Noto Serif JP";
+$font-gothic: "Noto Sans JP";
+
+// 本文
+$body-font-size: 14Q;
+$body-line-height: 1.75;
+$body-letter-spacing: 0;
+// 上から順に、
+// 日本語の禁則を厳格に適用し、
+// 単語を無理に分割せず、
+// 入り切らない場合にも不正な改行位置を追加しない。
+$body-line-break: strict;
+$body-word-break: normal;
+$body-overflow-wrap: normal;
+
+// 約物同士のアキ調整
+// 例：「。）」「』）」など
+$body-text-spacing-trim: normal;
+
+// 和文と欧文・数字の間のアキ調整
+// 例：「CSS組版」「第3章」など
+$body-text-autospace: normal;
+
+// 欧文の自動ハイフネーション
+$body-hyphens: none;
+
+// 行末約物のぶら下がり
+$body-hanging-punctuation: none;
+
+// // 段落の分割
+// // 段落が次ページへ続く場合、次ページ側に最低2行を残す指定。
+// // 次ページに1行しか残らない場合、その前の行も次ページへ送り、2行にします。
+$paragraph-widows: 2;
+// // 段落がページ末から始まる場合、前ページ側に最低2行を置く指定です。
+// // ページ末に段落の最初の1行しか入らない場合、その1行を次ページへ送ります。
+$paragraph-orphans: 2;
+
+// 色
+$color-black: #333333;
+$color-white: #ffffff;
+$color-text: #25343b;
+$color-main: #194e62;
+$color-accent: #349c99;
+$color-bg: #f0f6f7;
+$color-border: #d5dfe3;

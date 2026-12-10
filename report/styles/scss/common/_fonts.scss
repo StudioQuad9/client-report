@@ -1,0 +1,19 @@
+// report/styles/scss/common/_fonts.scss
+
+@use "../shared" as *;
+
+@font-face {
+  font-family: $font-mincho;
+  src: url("../../assets/fonts/noto-serif-jp/NotoSerifJP-VariableFont_wght.ttf")
+    format("truetype");
+  font-style: normal;
+  font-weight: 200 900;
+}
+
+@font-face {
+  font-family: $font-gothic;
+  src: url("../../assets/fonts/noto-sans-jp/NotoSansJP-VariableFont_wght.ttf")
+    format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+}

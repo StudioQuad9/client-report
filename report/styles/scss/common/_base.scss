@@ -1,0 +1,50 @@
+// report/styles/scss/common/_base.scss
+
+@use "../shared/" as *;
+
+html {
+  // 組み方向：横組
+  writing-mode: horizontal-tb;
+
+  // 基本書体
+  font-family: $font-gothic, sans-serif;
+  font-size: $body-font-size;
+  font-weight: 400;
+  line-height: $body-line-height;
+  letter-spacing: $body-letter-spacing;
+  color: $color-text;
+  font-synthesis: none;
+
+  // 小書き仮名・長音記号・繰返し記号などに、厳格な行頭禁則を適用する。
+  line-break: $body-line-break;
+  // word-break、overflow-wrapは初期値なのだが、
+  // 敢えて書いておくことにする。
+  // 上から、
+  // 単語を無理に分割せず、
+  // 禁則を無視する非常用の改行位置も追加しない。
+  word-break: $body-word-break;
+  overflow-wrap: $body-overflow-wrap;
+  // 約物同士のアキを調整する。
+  text-spacing-trim: $body-text-spacing-trim;
+  // 和欧文間のアキを調整する。
+  text-autospace: $body-text-autospace;
+  // 欧文の自動ハイフネーションを制御する。
+  hyphens: $body-hyphens;
+  // 行末約物のぶら下がりを制御する。
+  hanging-punctuation: $body-hanging-punctuation;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+// 改ページ
+.page-break {
+  @include new-page;
+}

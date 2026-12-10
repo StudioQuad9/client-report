@@ -1,0 +1,34 @@
+// report/styles/scss/common/_page.scss
+
+@use "../shared/" as *;
+
+@page {
+  size: $page-width $page-height;
+  margin-top: $page-margin-top;
+  margin-bottom: $page-margin-bottom;
+  margin-left: $page-margin-left;
+  margin-right: $page-margin-right;
+
+  // 柱：右上
+  @top-right {
+    @include tume;
+    content: "YouTube広告 配信実績レポート（2026年9月〜11月度）";
+    font-family: $font-gothic;
+    font-size: 9Q;
+    font-weight: 400;
+    color: rgba($color: $color-text, $alpha: .8);
+    text-align: right;
+    vertical-align: middle;
+  }
+  
+  // フッター：下中央
+  @bottom-center {
+    content: "Confidential - Client Report";
+    font-family: $font-gothic;
+    font-size: 9Q;
+    font-weight: 400;
+    color: rgba($color: $color-text, $alpha: .8);
+    text-align: center;
+    vertical-align: middle;
+  }
+}

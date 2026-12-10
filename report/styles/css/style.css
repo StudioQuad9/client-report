@@ -1,0 +1,344 @@
+@charset "UTF-8";
+@font-face {
+  font-family: "Noto Serif JP";
+  src: url("../../assets/fonts/noto-serif-jp/NotoSerifJP-VariableFont_wght.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 900;
+}
+@font-face {
+  font-family: "Noto Sans JP";
+  src: url("../../assets/fonts/noto-sans-jp/NotoSansJP-VariableFont_wght.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+}
+@page {
+  size: 210mm 297mm;
+  margin-top: 20mm;
+  margin-bottom: 20mm;
+  margin-left: 19.25mm;
+  margin-right: 19.25mm;
+  @top-right {
+    font-feature-settings: "palt" 1;
+    content: "YouTube広告 配信実績レポート（2026年9月〜11月度）";
+    font-family: "Noto Sans JP";
+    font-size: 9Q;
+    font-weight: 400;
+    color: rgba(37, 52, 59, 0.8);
+    text-align: right;
+    vertical-align: middle;
+  }
+  @bottom-center {
+    content: "Confidential - Client Report";
+    font-family: "Noto Sans JP";
+    font-size: 9Q;
+    font-weight: 400;
+    color: rgba(37, 52, 59, 0.8);
+    text-align: center;
+    vertical-align: middle;
+  }
+}
+html {
+  writing-mode: horizontal-tb;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 14Q;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0;
+  color: #25343b;
+  font-synthesis: none;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: normal;
+  text-spacing-trim: normal;
+  text-autospace: normal;
+  hyphens: none;
+  hanging-punctuation: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page-break {
+  break-before: page;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  break-after: avoid;
+  break-inside: avoide;
+  margin: 0;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #25343b;
+}
+
+p {
+  margin: 0 2em 0.75em;
+  text-indent: 1em;
+  text-align: justify;
+  color: #25343b;
+  widows: 2;
+  orphans: 2;
+}
+
+strong {
+  font-weight: 700;
+}
+
+em {
+  font-style: italic;
+}
+
+blockquote {
+  margin: 1em 0;
+  padding: 0.8em 1em;
+}
+blockquote > p:last-child {
+  margin-bottom: 0;
+}
+
+hr {
+  margin: 3rem 0;
+  border: 0;
+  border-top: 1px solid #d5dfe3;
+}
+
+.report-header {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  line-height: 1;
+  color: #ffffff;
+  background-color: #194e62;
+  border-bottom: 0.5mm solid #349c99;
+}
+.report-header__label {
+  font-size: 11Q;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+}
+.report-header__title {
+  margin: 5mm 0;
+  font-size: 24Q;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+}
+.report-header__subtitle {
+  margin-bottom: 2mm;
+  font-size: 11Q;
+  font-weight: 300;
+}
+.report-header__period {
+  font-feature-settings: "palt" 1;
+  font-size: 11Q;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+h2 {
+  break-after: avoid;
+  break-inside: avoide;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  font-size: 18Q;
+  font-weight: 700;
+  line-height: 1;
+  color: #194e62;
+  border-bottom: 0.5mm solid #194e62;
+}
+h2 > .prefix-num {
+  color: rgba(25, 78, 98, 0.8);
+  margin-right: 0.5em;
+}
+
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 1rem 0 1.5rem;
+  border-bottom: 0.5mm solid #194e62;
+  font-size: 12Q;
+  line-height: 1.25;
+}
+table thead {
+  display: table-header-group;
+  color: #ffffff;
+  background-color: #194e62;
+}
+table thead > th {
+  font-weight: 700;
+}
+table th,
+table td {
+  font-feature-settings: "palt" 1;
+  padding: 0.5rem;
+  vertical-align: middle;
+}
+table tbody > tr {
+  border-bottom: 0.25mm solid #d5dfe3;
+  break-inside: avoid;
+}
+table tbody > tr:nth-child(odd) {
+  background-color: #f0f6f7;
+}
+table tbody > td:first-child {
+  font-weight: 700;
+}
+
+.table-summary th:nth-child(1) {
+  width: 30%;
+}
+.table-summary th:nth-child(2) {
+  width: 15%;
+}
+.table-summary th:nth-child(3) {
+  width: 55%;
+}
+
+.table-campaign th:nth-child(1) {
+  width: 28%;
+}
+.table-campaign th:nth-child(2) {
+  width: 12%;
+}
+.table-campaign th:nth-child(3) {
+  width: 12%;
+}
+.table-campaign th:nth-child(4) {
+  width: 12%;
+}
+.table-campaign th:nth-child(5) {
+  width: 12%;
+}
+.table-campaign th:nth-child(6) {
+  width: 12%;
+}
+.table-campaign th:nth-child(7) {
+  width: 12%;
+}
+
+.table-network th:nth-child(1) {
+  width: 24%;
+}
+.table-network th:nth-child(2) {
+  width: 10%;
+}
+.table-network th:nth-child(3) {
+  width: 10%;
+}
+.table-network th:nth-child(4) {
+  width: 10%;
+}
+.table-network th:nth-child(5) {
+  width: 5%;
+}
+.table-network th:nth-child(6) {
+  width: 30%;
+}
+
+.table-device th:nth-child(1) {
+  width: 15%;
+}
+.table-device th:nth-child(2) {
+  width: 15%;
+}
+.table-device th:nth-child(3) {
+  width: 15%;
+}
+.table-device th:nth-child(4) {
+  width: 15%;
+}
+.table-device th:nth-child(5) {
+  width: 15%;
+}
+.table-device th:nth-child(6) {
+  width: 15%;
+}
+
+.table-target th:nth-child(1) {
+  width: 10%;
+}
+.table-target th:nth-child(2) {
+  width: 25%;
+}
+.table-target th:nth-child(3) {
+  width: 25%;
+}
+.table-target th:nth-child(4) {
+  width: 7%;
+}
+.table-target th:nth-child(5) {
+  width: 33%;
+}
+
+.table-retention th:nth-child(1) {
+  width: 15%;
+}
+.table-retention th:nth-child(2) {
+  width: 15%;
+}
+.table-retention th:nth-child(3) {
+  width: 15%;
+}
+.table-retention th:nth-child(4) {
+  width: 15%;
+}
+.table-retention th:nth-child(5) {
+  width: 40%;
+}
+
+.table-action th:nth-child(1) {
+  width: 20%;
+}
+.table-action th:nth-child(2) {
+  width: 50%;
+}
+.table-action th:nth-child(3) {
+  width: 30%;
+}
+
+.report-note {
+  break-inside: avoid;
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: #f0f6f7;
+  border-left: 0.75mm solid #349c99;
+}
+.report-note > h3 {
+  margin-bottom: 0.75rem;
+  font-size: 13q;
+  font-weight: 900;
+  line-height: 1;
+  color: #194e62;
+}
+.report-note > h3::before {
+  content: "■";
+  margin-left: 1em;
+  font-size: 0.75em;
+}
+.report-note > ul {
+  padding-left: 1.25rem;
+}
+.report-note > ul > li {
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+.report-note > ul > li:last-child {
+  margin-bottom: 0;
+}
+.report-note > ul > li:marker {
+  color: #194e62;
+}
