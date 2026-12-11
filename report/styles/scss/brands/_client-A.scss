@@ -1,0 +1,8 @@
+// report/styles/scss/brands/_client-A.scss
+
+@forward "../shared" with (
+  $color-main: #243966,
+  $color-accent: #799dcc,
+  $color-bg: #edf1f8,
+  $color-border: #ccd4e2,
+);

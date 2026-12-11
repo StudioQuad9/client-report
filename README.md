@@ -1,5 +1,33 @@
 # README
 
+## 予定
+
+* 第1段階	Markdownによるレポート制作
+* 第2段階	顧客別のデザインテンプレート
+
+5. 第2段階の作業内容
+- [ ] 組版変数とデザイン変数の分離
+- [ ] 顧客別テーマの切り替え機能
+- [ ] ロゴの配置機能
+- [ ] 柱・フッターの可変化
+- [ ] 顧客別の原稿管理
+- [ ] 3種類程度のテンプレートを作成
+- [ ] PDF出力による検証
+
+それぞれの役割を明確にしておきます。
+ディレクトリ	役割
+common/	基本的な組版ルール
+shared/	組版変数・共通mixin
+themes/	レポートの構造とデザイン
+brands/	顧客固有のデザイン設定
+
+* 第3段階	CSVから実績表・グラフを自動生成
+* 第4段階	広告データ・GA4との連携
+* 第5段階	定期レポートの半自動生成
+
+
+
+
 ## bash
 
 大丈夫です。普段のプレビューは、ターミナルを2つ使います。
@@ -99,74 +127,35 @@ npm run preview
 .
 ├── .gitignore
 ├── .vivliostyle
-│   ├── .vite
-│   │   └── deps
-│   │       ├── _metadata.json
-│   │       └── package.json
-│   ├── book
-│   │   ├── assets
-│   │   │   └── fonts
-│   │   │       ├── noto-sans-jp
-│   │   │       │   ├── NotoSansJP-VariableFont_wght.ttf
-│   │   │       │   └── static
-│   │   │       │       ├── NotoSansJP-Black.ttf
-│   │   │       │       ├── NotoSansJP-Bold.ttf
-│   │   │       │       ├── NotoSansJP-ExtraBold.ttf
-│   │   │       │       ├── NotoSansJP-ExtraLight.ttf
-│   │   │       │       ├── NotoSansJP-Light.ttf
-│   │   │       │       ├── NotoSansJP-Medium.ttf
-│   │   │       │       ├── NotoSansJP-Regular.ttf
-│   │   │       │       ├── NotoSansJP-SemiBold.ttf
-│   │   │       │       └── NotoSansJP-Thin.ttf
-│   │   │       └── noto-serif-jp
-│   │   │           ├── NotoSerifJP-VariableFont_wght.ttf
-│   │   │           └── static
-│   │   │               ├── NotoSerifJP-Black.ttf
-│   │   │               ├── NotoSerifJP-Bold.ttf
-│   │   │               ├── NotoSerifJP-ExtraBold.ttf
-│   │   │               ├── NotoSerifJP-ExtraLight.ttf
-│   │   │               ├── NotoSerifJP-Light.ttf
-│   │   │               ├── NotoSerifJP-Medium.ttf
-│   │   │               ├── NotoSerifJP-Regular.ttf
-│   │   │               └── NotoSerifJP-SemiBold.ttf
-│   │   ├── manuscript
-│   │   │   ├── chapters
-│   │   │   │   └── test-body.html
-│   │   │   └── manuscript.html
-│   │   └── styles
-│   │       └── css
-│   │           └── style.css
-│   └── publication.json
-├── book
+│   ├── publication.json
+│   └── report
+│       ├── assets
+│       │   └── fonts
+│       │       ├── noto-sans-jp
+│       │       │   └── NotoSansJP-VariableFont_wght.ttf
+│       │       └── noto-serif-jp
+│       │           └── NotoSerifJP-VariableFont_wght.ttf
+│       ├── manuscript
+│       │   └── manuscript.html
+│       └── styles
+│           └── css
+│               └── style.css
+├── client-report.code-workspace
+├── docs
+├── package-lock.json
+├── package.json
+├── README.md
+├── report
 │   ├── assets
 │   │   └── fonts
 │   │       ├── noto-sans-jp
 │   │       │   ├── NotoSansJP-VariableFont_wght.ttf
 │   │       │   ├── OFL.txt
-│   │       │   ├── README.txt
-│   │       │   └── static
-│   │       │       ├── NotoSansJP-Black.ttf
-│   │       │       ├── NotoSansJP-Bold.ttf
-│   │       │       ├── NotoSansJP-ExtraBold.ttf
-│   │       │       ├── NotoSansJP-ExtraLight.ttf
-│   │       │       ├── NotoSansJP-Light.ttf
-│   │       │       ├── NotoSansJP-Medium.ttf
-│   │       │       ├── NotoSansJP-Regular.ttf
-│   │       │       ├── NotoSansJP-SemiBold.ttf
-│   │       │       └── NotoSansJP-Thin.ttf
+│   │       │   └── README.txt
 │   │       └── noto-serif-jp
 │   │           ├── NotoSerifJP-VariableFont_wght.ttf
 │   │           ├── OFL.txt
-│   │           ├── README.txt
-│   │           └── static
-│   │               ├── NotoSerifJP-Black.ttf
-│   │               ├── NotoSerifJP-Bold.ttf
-│   │               ├── NotoSerifJP-ExtraBold.ttf
-│   │               ├── NotoSerifJP-ExtraLight.ttf
-│   │               ├── NotoSerifJP-Light.ttf
-│   │               ├── NotoSerifJP-Medium.ttf
-│   │               ├── NotoSerifJP-Regular.ttf
-│   │               └── NotoSerifJP-SemiBold.ttf
+│   │           └── README.txt
 │   ├── manuscript
 │   │   ├── manuscript.md
 │   │   └── tmp
@@ -177,6 +166,7 @@ npm run preview
 │   │       ├── frontmatter
 │   │       └── sample.md
 │   ├── output
+│   │   └── report.pdf
 │   ├── scripts
 │   └── styles
 │       ├── css
@@ -188,9 +178,6 @@ npm run preview
 │           │   ├── _index.scss
 │           │   ├── _page.scss
 │           │   └── _typography.scss
-│           ├── samples
-│           │   ├── dialogue-scene.scss
-│           │   └── notes-test.scss
 │           ├── shared
 │           │   ├── _index.scss
 │           │   ├── _mixins.scss
@@ -198,76 +185,9 @@ npm run preview
 │           ├── style.scss
 │           └── themes
 │               ├── _index.scss
-│               └── _traditional.scss
-├── client-report.code-workspace
-├── docs
-│   ├── _days
-│   │   ├── 02-サービス範囲・責任分担.md
-│   │   ├── 03-モノクロ本文PDF制作仕様書.md
-│   │   ├── 04-割注仕様書.md
-│   │   ├── 05-商品仕様書.md
-│   │   ├── 06-制作環境構築.md
-│   │   ├── 06-制作環境構築.pdf
-│   │   └── 07-本文構造.md
-│   ├── _today_todo.md
-│   ├── _現在把握している文字組の課題.md
-│   ├── client-questionnaire.md
-│   ├── client-questionnaire.pdf
-│   ├── hearing-sheet.md
-│   ├── hearing-sheet.pdf
-│   ├── japanese-vertical-book-v1.md
-│   ├── japanese-vertical-book-v1.pdf
-│   ├── KDP物理仕様・A5基本版面設計.md
-│   ├── product-definition.md
-│   ├── product-definition.pdf
-│   ├── publication-scope.md
-│   ├── publication-scope.pdf
-│   ├── README.md
-│   ├── service-scope.md
-│   ├── service-scope.pdf
-│   ├── service-terms.md
-│   ├── service-terms.pdf
-│   ├── standard-folder-structure.md
-│   ├── standard-folder-structure.pdf
-│   ├── todo.md
-│   ├── todo.pdf
-│   ├── 開発_英数字の入力・原稿クリーンアップ・縦中横.md
-│   ├── 開発_英数字の入力・原稿クリーンアップ・縦中横.pdf
-│   ├── 環境整理のためのメモ.md
-│   ├── 環境整理のためのメモ.pdf
-│   ├── 構文_ルビ.md
-│   ├── 構文_ルビ.pdf
-│   ├── 構文_引用.md
-│   ├── 構文_引用.pdf
-│   ├── 構文_英数字の入力・原稿クリーンアップ・縦中横.md
-│   ├── 構文_英数字の入力・原稿クリーンアップ・縦中横.pdf
-│   ├── 構文_技術環境.md
-│   ├── 構文_技術環境.pdf
-│   ├── 構文_旧字体・異体字.md
-│   ├── 構文_旧字体・異体字.pdf
-│   ├── 構文_強調・傍点.md
-│   ├── 構文_強調・傍点.pdf
-│   ├── 構文_見出し.md
-│   ├── 構文_見出し.pdf
-│   ├── 構文_図写真索引.md
-│   ├── 構文_図写真索引.pdf
-│   ├── 構文_注.md
-│   ├── 構文_注.pdf
-│   ├── 構文_扉とページの開始.md
-│   ├── 構文_扉とページの開始.pdf
-│   ├── 構文_標準書体.md
-│   ├── 構文_標準書体.pdf
-│   ├── 構文_本文段落.md
-│   ├── 構文_本文段落.pdf
-│   └── 目次.md
-├── package-lock.json
-├── package.json
-├── README.md
+│               └── _report.scss
 ├── tmp
-├── vivliostyle.config.js
-├── vivliostyle.dialogue-scene.config.js
-├── vivliostyle.notes-endnote.config.js
-└── vivliostyle.notes-footnote.config.js
+└── vivliostyle.config.js
 ```
 
 ## Node.jsのバージョン管理方針

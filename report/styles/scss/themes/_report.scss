@@ -11,27 +11,32 @@
   line-height: 1;
   color: $color-white;
   background-color: $color-main;
-  border-bottom: .5mm solid $color-accent;
+  border-bottom: .75mm solid $color-accent;
   &__label {
-    font-size: 11Q;
+    @include tume;    
+    font-size: 12.5Q;
     font-weight: 700;
     color: rgba($color: $color-white, $alpha: .6);
   }
   &__title {
-    margin: 5mm 0;
-    font-size: 24Q;
-    font-weight: 700;
-    line-height: 1;
+    @include tume;    
+    margin: 1.5rem 0 .5rem;
+    font-size: 25Q;
+    font-weight: 600;
+    line-height: 1.2;
     color: $color-white;
+    letter-spacing: 0.04m;
   }
   &__subtitle {
-    margin-bottom: 2mm;
-    font-size: 11Q;
+    @include tume;    
+    margin-bottom: 1.75rem;
+    font-size: 13.5Q;
     font-weight: 300;
+    line-height: 1.2;
   }
   &__period {
     @include tume;
-    font-size: 11Q;
+    font-size: 12Q;
     font-weight: 300;
     letter-spacing: .05em;
   }
@@ -49,7 +54,7 @@ h2 {
   color: $color-main;
   border-bottom: .5mm solid $color-main;
   & > .prefix-num {
-    color: rgba($color: $color-main, $alpha: .8);
+    color: $color-accent;
     margin-right: .5em;
   }
 }
@@ -57,6 +62,7 @@ h2 {
 // /////////////////////////
 // 表組み
 table {
+  @include keep-together;
   width: 100%;
   table-layout: fixed;
   border-collapse: collapse;
@@ -81,8 +87,10 @@ table {
   td {
     @include tume;
     padding: .5rem;
-    // letter-spacing: 0.05em;
     vertical-align: middle;
+    &:not(:last-child) {
+      border-right: 1px solid $color-border;
+    }
   }
 
   // 表の本文
@@ -93,9 +101,9 @@ table {
       &:nth-child(odd) {
         background-color: $color-bg;
       }
-    }
-    & > td:first-child {
-      font-weight: 700;
+      & > td:first-child {
+        font-weight: 700;
+      }
     }
   }
 }
@@ -107,12 +115,12 @@ table {
 
 // キャンペーン別・月刊パフォーマンス
 .table-campaign {
-  @include table-widths(28%, 12%, 12%, 12%, 12%, 12%, 12%);
+  @include table-widths(30%, 12%, 11.5%, 11.5%, 11.5%, 11.5%, 11.5%);
 }
 
 // 配信ネットワーク別
 .table-network {
-  @include table-widths(24%, 10%, 10%, 10%, 5%, 30%);
+  @include table-widths(20%, 10%, 10%, 10%, 8%, 17%);
 }
 
 // ディバイス別実績
@@ -122,7 +130,7 @@ table {
 
 // ターゲット属性
 .table-target {
-  @include table-widths(10%, 25%, 25%, 7%, 33%);
+  @include table-widths(15%, 20%, 20%, 10%, 35%);
 }
 
 // 視聴率維持率
@@ -132,8 +140,9 @@ table {
 
 // 改善アクション
 .table-action {
-  @include table-widths(20%, 50%, 30%);
+  @include table-widths(25%, 55%, 20%);
 }
+
 
 // /////////////////////////
 // 囲み記事
@@ -145,27 +154,83 @@ table {
   border-left: .75mm solid $color-accent;
   & > h3 {
     margin-bottom: .75rem;
-    font-size: 13q;
+    font-size: 13Q;
     font-weight: 900;
     line-height: 1;
     color: $color-main;
     &::before {
       content: "■";
-      margin-left: 1em;
+      margin-right: .75em;
       font-size: .75em;
+      color: rgba($color: $color-main, $alpha: .6);
     }
   }
   & > ul {
-    padding-left: 1.25rem;
+    padding-left: 1rem;
     & > li {
       margin-bottom: .5rem;
       line-height: 1.5;
       &:last-child {
         margin-bottom: 0;
       }
-      &:marker {
-        color: $color-main;
+      &::marker {
+        color: rgba($color: $color-accent, $alpha: .8);
       }
+    }
+  }
+}
+
+// /////////////////////////
+// 用語説明
+
+h4 {
+  @include send-next;
+  @include tume;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 1.5rem 0 .5rem;
+  font-size: 11q;
+  font-weight: 700;
+  line-height: 1;
+  color: $color-main;
+  &::after {
+    content: "";  
+    flex: 1;
+    border-top: .25mm solid $color-border;
+  }
+  // 用語説明の本文 h4の直後のulにだけスタイルを適用させる。
+  & + ul {
+    @include keep-together;
+    margin: 0 0 1.5rem;
+    padding-left: 1rem;
+    font-size: 11Q;
+    font-weight: 400;
+    line-height: 1.25;
+    color: rgba($color: $color-text, $alpha: .85);
+    & > li {
+      margin-bottom: .25rem;
+      &:last-child {
+        margin-bottom: 0;
+      }
+      &::marker {
+        color: rgba($color: $color-accent, $alpha: .8);
+      }      
+    }
+    & ul {
+      margin: .25rem 0;
+      padding-left: 1rem;
+      &::marker {
+        color: rgba($color: $color-accent, $alpha: .8);
+      }        
+    }
+    & p {
+      text-indent: 0;
+      font-size: inherit;
+      color: inherit;
+    }
+    & strong {
+      font-weight: 700;
     }
   }
 }

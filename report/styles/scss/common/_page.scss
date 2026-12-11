@@ -13,22 +13,24 @@
   @top-right {
     @include tume;
     content: "YouTube広告 配信実績レポート（2026年9月〜11月度）";
+    margin-bottom: 1.75rem;
+    vertical-align: bottom;
     font-family: $font-gothic;
-    font-size: 9Q;
-    font-weight: 400;
+    font-size: 11.5Q;
+    font-weight: 300;
+    line-height: 1;
     color: rgba($color: $color-text, $alpha: .8);
     text-align: right;
-    vertical-align: middle;
   }
   
   // フッター：下中央
   @bottom-center {
     content: "Confidential - Client Report";
+    vertical-align: middle;
     font-family: $font-gothic;
-    font-size: 9Q;
-    font-weight: 400;
+    font-size: 11.5Q;
+    font-weight: 300;
     color: rgba($color: $color-text, $alpha: .8);
     text-align: center;
-    vertical-align: middle;
   }
 }

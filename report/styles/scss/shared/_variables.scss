@@ -55,10 +55,10 @@ $paragraph-widows: 2;
 $paragraph-orphans: 2;
 
 // 色
-$color-black: #333333;
-$color-white: #ffffff;
-$color-text: #25343b;
-$color-main: #194e62;
-$color-accent: #349c99;
-$color-bg: #f0f6f7;
-$color-border: #d5dfe3;
+$color-black: #333333 !default;
+$color-white: #ffffff !default;
+$color-text: #25343b !default;
+$color-main: #0a425b !default;
+$color-accent: #2c989b !default;
+$color-bg: #f0f6f7 !default;
+$color-border: #d5dfe3 !default;
