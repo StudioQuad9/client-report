@@ -2,6 +2,10 @@
 
 @use "../shared" as *;
 
+section {
+  margin-bottom: 2rem;
+}
+
 // 本文途中の小見出しに適用
 h1,
 h2,
@@ -16,6 +20,11 @@ h6 {
   color: $color-text;
 }
 
+h3 {
+  margin: 0 0 .75rem 2rem;
+  color: $color-main;
+}
+
 // 本文段落
 p {
   margin: 0 2em 0.75em;
@@ -25,6 +34,16 @@ p {
   // ページに1行しか残らないことを許可する。
   widows: $paragraph-widows;
   orphans: $paragraph-orphans;
+}
+
+// anchor
+a {
+  @include tume;
+  color: $color-a;
+  font-weight: 500;
+  text-decoration-color: $color-a-ul;
+  text-underline-offset: .25em;
+  text-decoration-thickness: 0.06em;
 }
 
 // 強調
@@ -50,4 +69,8 @@ hr {
   margin: 3rem 0;
   border: 0;
   border-top: 1px solid $color-border;
+}
+
+.lts-25 {
+  letter-spacing: .25em;
 }

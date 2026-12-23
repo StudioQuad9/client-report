@@ -120,6 +120,42 @@ entry: ["book/manuscript/sample.md"],
 npm run sass:watch
 npm run preview
 ```
+
+
+
+### ① Sass監視（サンプルA）
+
+```zsh
+npx sass --watch --poll \
+  --load-path=report/styles/scss \
+  report/styles/scss/client-A.scss:report/styles/css/client-A.css \
+  --no-source-map
+```
+
+### ② プレビュー（別ターミナル）
+
+```zsh
+CLIENT=client-A PERIOD=2026-12 npm run preview
+```
+
+### ③ PDF出力
+
+```zsh
+npm run sass:client-A
+CLIENT=client-A PERIOD=2026-12 npm run build
+```
+
+監視中なら `npm run sass:client-A` は省略できます。
+
+出力先は `report/output/client-A_2026-12.pdf` です。
+
+- 入力 report/clients/client-B/2026-12.md
+- 配色 report/styles/css/client-B.css
+- 出力 report/output/client-B_2026-12.pdf
+
+**注意：名称を勝手に変えられない。**
+
+
 ## site map
 
 ```bash

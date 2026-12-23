@@ -8,6 +8,8 @@
     "preview": "vivliostyle preview --no-open-viewer",
     "build": "npm run sass:build && vivliostyle build",
     "sass:build": "sass --load-path=report/styles/scss report/styles/scss/style.scss report/styles/css/style.css --no-source-map",
+    "sass:client-A": "sass --load-path=report/styles/scss report/styles/scss/client-A.scss report/styles/css/client-A.css --no-source-map",
+    "sass:client-B": "sass --load-path=report/styles/scss report/styles/scss/client-B.scss report/styles/css/client-B.css --no-source-map",
     "sass:watch": "sass --watch --poll --load-path=report/styles/scss report/styles/scss/style.scss:report/styles/css/style.css --no-source-map"
   },
   "engines": {

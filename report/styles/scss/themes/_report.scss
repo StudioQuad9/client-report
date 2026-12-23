@@ -34,7 +34,8 @@
     font-weight: 300;
     line-height: 1.2;
   }
-  &__period {
+  &__period,
+  &__author {
     @include tume;
     font-size: 12Q;
     font-weight: 300;
@@ -110,7 +111,7 @@ table {
 
 // 全体総括
 .table-summary {
-  @include table-widths(30%, 15%, 55%);
+  @include table-widths(30%, 70%);
 }
 
 // キャンペーン別・月刊パフォーマンス
