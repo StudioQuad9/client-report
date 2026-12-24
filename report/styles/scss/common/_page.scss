@@ -13,7 +13,8 @@
   @top-right {
     @include tume;
     // content: "YouTube広告 配信実績レポート（2026年9月〜11月度）";
-    content: "3月までの制作物について提案 | 髙廣";
+    // content: "3月までの制作物について提案 | 髙廣";
+    content: "下京シニアクラブ | 資料";
     margin-bottom: 1.75rem;
     vertical-align: bottom;
     font-family: $font-gothic;
@@ -27,7 +28,7 @@
   // フッター：下中央
   @bottom-center {
     // content: "Confidential - Client Report";
-    content: "Takahiro Report";
+    content: "shimogyo-seniorclub.jp";
     vertical-align: middle;
     font-family: $font-gothic;
     font-size: 11.5Q;

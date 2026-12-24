@@ -12,6 +12,7 @@ export default defineConfig({
   readingProgression: "ltr",
   browser: "chrome@152.0.7977.54",
   image: "ghcr.io/vivliostyle/cli:11.2.0",
+  static: { "/": "report" },
   theme: `./report/styles/css/${theme}.css`,
   entry: [`report/clients/${client}/${period}.md`],
   output: `report/output/${client}_${period}.pdf`,

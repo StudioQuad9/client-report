@@ -87,7 +87,7 @@ table {
   th,
   td {
     @include tume;
-    padding: .5rem;
+    padding: .4rem .5rem;
     vertical-align: middle;
     &:not(:last-child) {
       border-right: 1px solid $color-border;

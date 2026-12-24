@@ -4,6 +4,9 @@
 
 section {
   margin-bottom: 2rem;
+  &:has(> .page-break) {
+    margin-bottom: 0;
+  }
 }
 
 // 本文途中の小見出しに適用

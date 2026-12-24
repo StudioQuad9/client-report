@@ -48,3 +48,25 @@ body {
 .page-break {
   @include new-page;
 }
+
+figure {
+  width: 60%;
+  margin-inline: 0;
+  margin: 3rem 0 .75rem 2rem;
+  & img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  & figcaption {
+    margin-top: .5rem;
+    font-size: .75rem;
+    text-align: center;
+  }
+}
+
+.first-image {
+  & > figure {
+    margin: 1rem 0 .75rem 2rem;
+  }
+}

@@ -19,7 +19,7 @@
   margin-right: 19.25mm;
   @top-right {
     font-feature-settings: "palt" 1;
-    content: "3月までの制作物について提案 | 髙廣";
+    content: "下京シニアクラブ | 資料";
     margin-bottom: 1.75rem;
     vertical-align: bottom;
     font-family: "Noto Sans JP";
@@ -30,7 +30,7 @@
     text-align: right;
   }
   @bottom-center {
-    content: "Takahiro Report";
+    content: "shimogyo-seniorclub.jp";
     vertical-align: middle;
     font-family: "Noto Sans JP";
     font-size: 11.5Q;
@@ -71,8 +71,31 @@ body {
   break-before: page;
 }
 
+figure {
+  width: 60%;
+  margin-inline: 0;
+  margin: 3rem 0 0.75rem 2rem;
+}
+figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+figure figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.first-image > figure {
+  margin: 1rem 0 0.75rem 2rem;
+}
+
 section {
   margin-bottom: 2rem;
+}
+section:has(> .page-break) {
+  margin-bottom: 0;
 }
 
 h1,
@@ -214,7 +237,7 @@ table thead > th {
 table th,
 table td {
   font-feature-settings: "palt" 1;
-  padding: 0.5rem;
+  padding: 0.4rem 0.5rem;
   vertical-align: middle;
 }
 table th:not(:last-child),
